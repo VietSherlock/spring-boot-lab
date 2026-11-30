@@ -29,8 +29,13 @@
     <select th:field="*{country}">
         <option th:each="countryElement : ${countries}" th:value="${countryElement}" th:text="${countryElement}"/>
     </select>
-    <br><br>
 
+    Favorite programming language:
+    <input type = "radio" th:field="*{favoriteLanguages}">
+        <option th:each="favoriteLanguage : ${favoriteLanguages}" th:value="${favoriteLanguage}" th:text="${favoriteLanguage}"/>
+    </input>
+
+    <br><br>
     <input type="submit" value="Submit"/>
 </form>
 

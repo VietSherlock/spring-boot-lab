@@ -20,6 +20,9 @@ public class HelloWorldController {
   @Value("${student.countries}")
   private List<String> countries;
 
+  @Value("${student.favorite.languages}")
+  private List<String> favoriteLanguages;
+
   // show HTML form
   @GetMapping("/showForm/v2")
   public String showFormV2(Model model) {
@@ -29,6 +32,7 @@ public class HelloWorldController {
     // create a bean/instance of Student to use in the HTML
     model.addAttribute("student", studentMvc);
     model.addAttribute("countries", countries);
+    model.addAttribute("favoriteLanguages", favoriteLanguages);
 
     // display the form
     return "helloworld-form";
@@ -40,10 +44,11 @@ public class HelloWorldController {
 
     // log the input data
     log.info(
-        "Student's name: {} {}. He comes from {}",
+        "Student's name: {} {}. He comes from {}. His favorite language {}",
         student.getFirstName(),
         student.getLastName(),
-        countries);
+        countries,
+        student.getFavoriteLanguage());
 
     return "helloworld-process-form";
   }
