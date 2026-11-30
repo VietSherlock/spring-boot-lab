@@ -6,11 +6,13 @@ import com.vietlnn.springbootlab.springboot.hibernate.jpa.entity.StudentSearchCr
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+@Slf4j
 @SpringBootApplication
 public class SpringBootLabApplication {
 
@@ -22,8 +24,8 @@ public class SpringBootLabApplication {
   // CommandLineRunner is executed after the Spring Beans have been loaded
   public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
     return runner -> {
+      createStudent(studentDAO, new Student("Viet", "Le Nguyen Ngoc", "vietlnn@gmail.com"));
       /*
-      		createStudent(studentDAO);
       		createStudents(studentDAO);
            readStudent(studentDAO);
       		queryForStudents(studentDAO);
@@ -38,16 +40,16 @@ public class SpringBootLabApplication {
   }
 
   private void deleteAllStudents(StudentDAO studentDAO) {
-    System.out.println("Deleting all students...");
+    log.info("Deleting all students...");
     int numRowsDeleted = studentDAO.deleteAll();
-    System.out.println("Deleted student number: " + numRowsDeleted);
+    log.info("Deleted student number: {}", numRowsDeleted);
   }
 
   private void deleteStudentBySearchCriteria(StudentDAO studentDAO) {
     StudentSearchCriteria searchCriteria = new StudentSearchCriteria();
     searchCriteria.setFirstName("Marcus1");
 
-    System.out.println("Deleting Student with SearchCriteria: " + searchCriteria);
+    log.info("Deleting Student with SearchCriteria: {}", searchCriteria);
     studentDAO.deleteBySearchCriteria(searchCriteria);
   }
 
@@ -55,29 +57,29 @@ public class SpringBootLabApplication {
     StudentSearchCriteria searchCriteria = new StudentSearchCriteria();
     searchCriteria.setLastName("Aurelius");
     List<Student> foundStudents = studentDAO.identifyStudents(searchCriteria);
-    System.out.println("Found Students size: " + foundStudents.size());
-    System.out.println("Found Students: " + foundStudents);
+    log.info("Found Students size: {}", foundStudents.size());
+    log.info("Found Students: {}", foundStudents);
   }
 
   private void deleteStudentById(StudentDAO studentDAO) {
     int studentIdToBeDeleted = 1;
-    System.out.printf("Deleting student with id '%d'...%n", studentIdToBeDeleted);
+    log.info("Deleting student with id '{}'...", studentIdToBeDeleted);
     studentDAO.delete(studentIdToBeDeleted);
   }
 
   private void updateStudent(StudentDAO studentDAO) {
     // retrieve student by ID
     int studentId = 1;
-    System.out.println("Getting student with id: " + studentId);
+    log.info("Getting student with id: {}", studentId);
     Student foundStudent = studentDAO.findById(studentId);
-    System.out.println("Updating student...");
+    log.info("Updating student...");
 
     // change first name to "Scooby"
     foundStudent.setFirstName("Scooby");
     studentDAO.update(foundStudent);
 
     // display updated student
-    System.out.println("Updated student: " + foundStudent);
+    log.info("Updated student: {}", foundStudent);
   }
 
   private void readStudentByLastName(StudentDAO studentDAO) {
@@ -85,7 +87,7 @@ public class SpringBootLabApplication {
     List<Student> students = studentDAO.findByLastName("Aurelius");
 
     // display list of students
-    students.forEach(System.out::println);
+    students.forEach(student -> log.info("{}", student));
   }
 
   private void queryForStudents(StudentDAO studentDAO) {
@@ -93,7 +95,7 @@ public class SpringBootLabApplication {
     List<Student> students = studentDAO.findAll();
 
     // display list of students
-    students.forEach(System.out::println);
+    students.forEach(student -> log.info("{}", student));
   }
 
   private void readStudent(StudentDAO studentDAO) {
@@ -105,7 +107,7 @@ public class SpringBootLabApplication {
 
     // display student saved by its primary key
     Student foundStudent = studentDAO.findById(student.getId());
-    System.out.println("Found student: " + foundStudent);
+    log.info("Found student: {}", foundStudent);
   }
 
   private void createStudents(StudentDAO studentDAO) {
@@ -124,13 +126,13 @@ public class SpringBootLabApplication {
   private void createStudent(StudentDAO studentDAO, Student student) {
 
     // create the student object
-    System.out.println("Creating new student object...");
+    log.info("Creating new student object...");
 
     // save the student object
-    System.out.println("Saving the student...");
+    log.info("Saving the student...");
     studentDAO.save(student);
 
     // display the saved student id
-    System.out.println("Saved student. Generated id: " + student.getId());
+    log.info("Saved student. Generated id: {}", student.getId());
   }
 }
